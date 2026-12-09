@@ -74,8 +74,8 @@ class Owl_Carousel_2_Public {
 	 * @since    1.0.0
 	 */
 	public function register_styles() {
-		wp_register_style( 'owl-carousel-css', plugin_dir_url( __FILE__ ) . 'css/owl.carousel.min.css', null, $this->version, 'all' );
-		wp_register_style( 'owl-theme-css', plugin_dir_url( __FILE__ ) . 'css/owl.theme.default.min.css', null, $this->version, 'all' );
+		wp_register_style( 'owl-carousel-css', plugin_dir_url( __FILE__ ) . 'css/owl.carousel.min.css', array(), $this->version, 'all' );
+		wp_register_style( 'owl-theme-css', plugin_dir_url( __FILE__ ) . 'css/owl.theme.default.min.css', array(), $this->version, 'all' );
 	}
 
 	/**
@@ -84,8 +84,8 @@ class Owl_Carousel_2_Public {
 	 * @since    1.0.0
 	 */
 	public function register_scripts() {
-		wp_register_script( 'owl-two', plugin_dir_url( __FILE__ ) . 'js/owl.carousel.min.js', array( 'jquery' ), '2.2.1', true );
-		wp_register_script( 'dd-featherlight', plugin_dir_url( __FILE__ ) . 'js/featherlight.min.js', array( 'jquery' ), '1.7.13', true );
+		wp_register_script( 'owl-two', plugin_dir_url( __FILE__ ) . 'js/owl.carousel.min.js', array( 'jquery' ), $this->version, true );
+		wp_register_script( 'dd-featherlight', plugin_dir_url( __FILE__ ) . 'js/featherlight.min.js', array( 'jquery' ), $this->version, true );
 	}
 
 	/**
@@ -140,8 +140,8 @@ class Owl_Carousel_2_Public {
 				$order   = 'ASC';
 			} else {
 				$new_order = explode( '_', $this->meta['orderby'] );
-				$orderby   = $new_order['0'];
-				$order     = $new_order['1'];
+				$orderby   = $new_order[0] ?? 'date';
+				$order     = $new_order[1] ?? 'DESC';
 			}
 
 			/**
@@ -570,9 +570,8 @@ class Owl_Carousel_2_Public {
 		// The Comment Loop.
 		if ( $comment_query ) {
 			foreach ( $comment_query->comments as $comment ) {
-				// Get the comment content.
-				$the_content = apply_filters( 'the_content', $comment->comment_content );
-				$the_content = strip_shortcodes( $the_content );
+				// Reviews are visitor input: never run post content filters or shortcodes.
+				$the_content = strip_shortcodes( $comment->comment_content );
 				// Get the rating.
 				$rating = get_comment_meta( $comment->comment_ID, 'rating', true );
 
@@ -597,7 +596,7 @@ class Owl_Carousel_2_Public {
 				if ( $this->meta['reviewer'] ) {
 					$output .= '<div class="byline">Reviewed by: ' . $comment->comment_author . '</div>';
 				}
-				$output .= '<p class="review"> ' . wp_trim_words( $the_content, get_post_meta( $this->carousel_id, 'dd_owl_excerpt_length', true ), $this->meta['excerpt_more'] ) .
+				$output .= '<p class="review"> ' . esc_html( wp_trim_words( $the_content, get_post_meta( $this->carousel_id, 'dd_owl_excerpt_length', true ), $this->meta['excerpt_more'] ) ) .
 					' <a href="' . esc_url( get_permalink( $product['ID'] ) ) . '#comment-' . $comment->comment_ID . '">' . $this->meta['excerpt_more'] . '</a></p>';
 
 				if ( $this->meta['show_product'] ) {

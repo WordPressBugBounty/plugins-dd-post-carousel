@@ -88,7 +88,7 @@ class Owl_Carousel_2_Admin_Ajax {
 				$html .= '<span class="no-cats">' . __( 'There are no matching terms', 'dd-post-carousel' ) . '</span>';
 			} else {
 				$html .= '<select id="dd_owl_post_taxonomy_term" name="dd_owl_post_taxonomy_term[]" multiple="multiple" class="dd-owl-multi-select">';
-				if ( ! in_array( $theterm, $term_objects, true ) || $term_objects->errors ) {
+				if ( ! in_array( $theterm, $term_objects, true ) ) {
 					$html .= '<option value=""> - - Choose A Term - -</option>';
 				}
 				foreach ( $term_objects as $term ) {
@@ -96,7 +96,7 @@ class Owl_Carousel_2_Admin_Ajax {
 					$value = $term->slug;
 					$html .= '<option value="' . $value . '" ';
 					if ( is_array( $theterm ) ) {
-						$html .= ( ( in_array( $value, $theterm, true ) ) && ( ! isset( $term_objects->errors ) ) ) ? "selected data-selected='true'" : null;
+						$html .= in_array( $value, $theterm, true ) ? "selected data-selected='true'" : '';
 					}
 					$html .= '> ' . $label . '</option>';
 				}

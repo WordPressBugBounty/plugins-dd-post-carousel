@@ -738,6 +738,13 @@
 	}
 );
 
+/**
+ * Validates and sanitizes a given input string for use with featherlight.js. The input is checked for valid CSS selectors or URLs,
+ * and any dangerous patterns (e.g., HTML, javascript links, or event handlers) are removed.
+ *
+ * @param {string} input - The input string to validate. It may represent a CSS selector or a URL.
+ * @return {(string|boolean)} - Returns the sanitized input string if valid, or `false` if the input is invalid.
+ */
 function validateFeatherlightInput(input) {
 	const validSelectorRegex = /^[#.][\w-]+$/; // Pattern to match valid CSS selectors (class or ID).
 	const validURLRegex      = /^https?:\/\/[^\s]+$/; // Pattern to match valid URLs.
